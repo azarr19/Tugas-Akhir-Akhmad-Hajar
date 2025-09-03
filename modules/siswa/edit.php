@@ -1,0 +1,12 @@
+<?php
+require "../../config/database.php";
+
+$id_kelas = $_POST["id_kelas"];
+$id_siswa = $_POST["id_siswa"];
+$nim      = $_POST["nim"];
+$nama     = $_POST["nama"];
+$jk       = $_POST["jk"];
+
+mysqli_query($db, "UPDATE siswa SET nim='$nim', nama_siswa='$nama', jenis_kelamin='$jk' WHERE id_siswa='$id_siswa'");
+header("Location: list.php?id_kelas=$id_kelas");
+exit;
