@@ -77,6 +77,22 @@ CREATE TABLE `siswa` (
   `jenis_kelamin` enum('L','P') NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `users`
+--
+
+CREATE TABLE `users` (
+  `id_user` int(11) NOT NULL AUTO_INCREMENT,
+  `nama` varchar(100) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `role` enum('administrator','guru','siswa') NOT NULL,
+  `aktif` boolean NOT NULL DEFAULT false,
+  ADD PRIMARY KEY (`id_user`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
 --
 -- Dumping data untuk tabel `siswa`
 --

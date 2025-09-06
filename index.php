@@ -1,3 +1,7 @@
+<?php
+  session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -39,8 +43,15 @@
       <a href="#" class="hero-logo" data-aos="zoom-in"><img src="./assets/logo/tut_wuri_handayani-removebg-preview.png" width="120"></a>
       <h1 data-aos="zoom-in" style="color: #000;">Absensi Siswa/Siswi</h1>
       <h2 data-aos="zoom-in" style="color: #000;">Berbasis Qr-code</h2>
-      <a data-aos="fade-up" href="absensi.php" class="btn-get-started scrollto">Mulai</a>
-      <a data-aos="fade-up" href="login.php" class="btn btn-danger scrollto">Logout</a>
+      <!-- <a data-aos="fade-up" href="modules/kelas/list.php" class="btn-get-started scrollto">Data Kelas</a> -->
+      
+      <!-- Login -->
+      <?php if (!isset($_SESSION['user'])): ?>
+        <a data-aos="fade-up" href="absensi.php" class="btn-get-started scrollto">Mulai Absensi</a>
+        <a data-aos="fade-up" href="modules/auth/login-form.php" class="btn-primary scrollto">Login Admin</a>
+      <?php else: ?>
+        <a data-aos="fade-up" href="modules/kelas/list.php" class="btn-get-started scrollto">Data Kelas</a>
+      <?php endif; ?>
   </section><!-- End Hero -->
   </main>
   <!-- Vendor JS Files -->

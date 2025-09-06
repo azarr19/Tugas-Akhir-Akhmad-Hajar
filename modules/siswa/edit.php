@@ -7,6 +7,6 @@ $nim      = $_POST["nim"];
 $nama     = $_POST["nama"];
 $jk       = $_POST["jk"];
 
-mysqli_query($db, "UPDATE siswa SET nim='$nim', nama_siswa='$nama', jenis_kelamin='$jk' WHERE id_siswa='$id_siswa'");
+mysqli_query($db_koneksi, "UPDATE siswa SET nim='$nim', nama_siswa='$nama', jenis_kelamin='$jk' WHERE id_siswa='$id_siswa'");
 header("Location: list.php?id_kelas=$id_kelas");
 exit;

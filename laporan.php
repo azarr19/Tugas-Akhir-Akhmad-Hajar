@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<?php require("koneksi.php"); ?>
+<?php 
+
+require("koneksi.php"); 
+
+session_start();
+if (!isset($_SESSION['user'])) {
+    header("Location: ./auth/login-form.php");
+    exit;
+}
+?>
 
 <head>
   <meta charset="utf-8">

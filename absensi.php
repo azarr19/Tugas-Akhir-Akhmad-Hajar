@@ -1,5 +1,6 @@
 <?php
-require('koneksi.php');
+require_once __DIR__ . '/config/autoload.php';
+
 if (isset($_POST['scancode'])) {
 	$sql	= "SELECT * FROM siswa WHERE nim='$_POST[scancode]'";
 	$query  = mysqli_query($db_koneksi, $sql);
@@ -18,9 +19,9 @@ if (isset($_POST['scancode'])) {
 		$data1 		= mysqli_fetch_array($query1);
 		if ($data1 	= mysqli_num_rows($query1) == 0) {
 			if ($jam >= $mulai_absen && $jam <= $batas_hadir) {
-				$status 	= "H";
+				$status 	= "Hadir";
 			} else {
-				$status 	= "T";
+				$status 	= "Telat";
 			}
 			$tambah_data = "INSERT INTO absensi 
 							   (nim, tanggal, jam, status)
@@ -104,12 +105,8 @@ if (isset($_POST['scancode'])) {
 			<nav class="nav-menu d-none d-lg-block">
 				<ul class="nav-inner">
 					<li><a href="index.php">Home</a></li>
-					<li class="active"><a href="absensi.php">Absensi</a></li>
-
 					<li class="nav-logo"><a><img src="./assets/logo/tut_wuri_handayani-removebg-preview.png" width="60" class="img-fluid"></a></li>
-
-					<li><a href="data_kelas.php">Data Kelas</a></li>
-					<li><a href="laporan.php">Laporan</a></li>
+					<li class="active"><a href="absensi.php">Absensi</a></li>
 				</ul>
 			</nav><!-- .nav-menu -->
 

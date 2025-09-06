@@ -25,6 +25,6 @@ if (isset($_GET['nim']) && $_GET['nim'] != '') {
 	$padding 	= 2;
 	QRCode::png($isi_teks, $tempdir . $namafile, $quality, $ukuran, $padding);
 
-	echo "<script>alert('QRCode Selesai! Silakan Lihat');document.location.href='data_siswa.php?id_kelas=$id_kelas';</script>";
+	echo "<script>alert('QRCode Selesai! Silakan Lihat');document.location.href='./modules/siswa/list.php?id_kelas=$id_kelas';</script>";
 }
 ?>

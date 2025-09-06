@@ -1,135 +1,98 @@
 <?php
 require('koneksi.php');
-$id_kelas		= $_POST['id_kelas'];
-$bulan			= $_POST['bulan'];
-$sql			= "SELECT * FROM kelas WHERE id_kelas='$id_kelas'";
-$query  		= mysqli_query($db_koneksi, $sql);
-$data 			= mysqli_fetch_array($query);
-$kelas			= $data["kelas"];
-$jurusan		= $data["jurusan_kelas"];
-$dari_tanggal 	= date("Y-$bulan-01");
-$sampai_tanggal = date("Y-$bulan-t");
-$tgl_terakhir 	= date('t', strtotime($dari_tanggal));
-$sql			= "SELECT nim, nama_siswa FROM siswa WHERE id_kelas='$id_kelas'";
-$query  		= mysqli_query($db_koneksi, $sql);
-$d				= 0;
-while ($data 	= mysqli_fetch_array($query)) {
-	$nim_siswa[$d]	= $data["nim"];
-	$nama_siswa[$d]	= $data["nama_siswa"];
-	$sql2			= "SELECT * FROM absensi WHERE nim='$nim_siswa[$d]' AND tanggal BETWEEN '$dari_tanggal' AND '$sampai_tanggal'";
-	$query2  		= mysqli_query($db_koneksi, $sql2);
-	for ($h = 1; $h <= $tgl_terakhir; $h++) {
-		if ($h < 10) {
-			$h = "0" . $h;
-		}
-		$keterangan[$d][$h]	= "";
-		$jam_absen[$d][$h]	= "";
-	}
-	while ($data2 	= mysqli_fetch_array($query2)) {
-		for ($h = 1; $h <= $tgl_terakhir; $h++) {
-			if ($h < 10) {
-				$h = "0" . $h;
-			}
-			if (date("Y-$bulan-$h") == $data2["tanggal"]) {
-				$keterangan[$d][$h]	= "Telat";
-				$jam_absen[$d][$h]	= $data2["jam"];
-			}
-		}
-	}
-	$d++;
+$id_kelas = $_POST['id_kelas'];
+$bulan    = $_POST['bulan'];
+
+// Ambil data kelas
+$sql    = "SELECT * FROM kelas WHERE id_kelas='$id_kelas'";
+$query  = mysqli_query($db_koneksi, $sql);
+$data   = mysqli_fetch_array($query);
+$kelas  = $data["kelas"];
+$jurusan = $data["jurusan_kelas"];
+
+// Tanggal
+$dari_tanggal  = date("Y-$bulan-01");
+$tgl_terakhir  = date('t', strtotime($dari_tanggal));
+
+// Ambil daftar siswa
+$sql    = "SELECT nim, nama_siswa FROM siswa WHERE id_kelas='$id_kelas'";
+$query  = mysqli_query($db_koneksi, $sql);
+$siswa_list = [];
+while ($row = mysqli_fetch_assoc($query)) {
+    $siswa_list[] = $row;
 }
-if ($bulan == '01') {
-	$bulan = "Januari";
-} else if ($bulan == '02') {
-	$bulan = "Februari";
-} else if ($bulan == '03') {
-	$bulan = "Maret";
-} else if ($bulan == '04') {
-	$bulan = "April";
-} else if ($bulan == '05') {
-	$bulan = "Mei";
-} else if ($bulan == '06') {
-	$bulan = "Juni";
-} else if ($bulan == '07') {
-	$bulan = "Juli";
-} else if ($bulan == '08') {
-	$bulan = "Agustus";
-} else if ($bulan == '09') {
-	$bulan = "September";
-} else if ($bulan == '10') {
-	$bulan = "Oktober";
-} else if ($bulan == '11') {
-	$bulan = "November";
-} else if ($bulan == '12') {
-	$bulan = "Desember";
-}
+
+// Nama bulan
+$nama_bulan = [
+    '01'=>'Januari','02'=>'Februari','03'=>'Maret','04'=>'April','05'=>'Mei','06'=>'Juni',
+    '07'=>'Juli','08'=>'Agustus','09'=>'September','10'=>'Oktober','11'=>'November','12'=>'Desember'
+];
+$bulan_nama = $nama_bulan[$bulan];
 ?>
 <!DOCTYPE html>
 <html>
-
 <head>
-	<title>Absensi Siswa Qr-Code</title>
-	<!-- Favicons -->
-	<link href="assets/img/favicon.png" rel="icon">
-	<link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-	<!-- FONT AWESOME STYLE  -->
-	<link href="assets/css/font-awesome.css" rel="stylesheet" />
-	<!-- CUSTOM STYLE  -->
-	<link href="assets/css/style.css" rel="stylesheet" />
+    <meta charset="utf-8">
+    <title>Absensi Kelas <?= $kelas . ' ' . $jurusan; ?></title>
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @media print {
+            .no-print { display: none; }
+            table { font-size: 12px; }
+        }
+        .badge-hadir { background-color: #28a745; }
+        .badge-telat { background-color: #dc3545; }
+        td { vertical-align: middle; text-align: center; }
+        td.name-col { text-align: left; }
+    </style>
 </head>
-
 <body>
-	<div class="content-wrapper">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-12 col-sm-12 col-xs-12">
-					<div class="panel panel-default">
-						<br>
-						<center>
-							<div class="panel-heading">Absensi Kelas <?php echo $kelas . " " . $jurusan; ?></div>
-							<table width="90%" border="1">
-								<thead>
-									<tr>
-										<th width="1%" rowspan="2">No</th>
-										<th width="15%" rowspan="2">Nama Siswa</th>
-										<th align="center" colspan="31">Absensi Bulan <?php echo $bulan; ?></th>
-									</tr>
-									<tr>
-										<?php for ($h = 1; $h <= $tgl_terakhir; $h++) { ?>
-											<td width="2%"><?php echo $h; ?></td>
-										<?php } ?>
-									</tr>
-								</thead>
-								<tbody>
-									<?php for ($i = 0; $i < $d; $i++) { ?>
-										<tr class="odd gradeX">
-											<td><?php echo $i + 1; ?></td>
-											<td><?php echo $nama_siswa[$i]; ?></td>
-											<?php for ($h = 1; $h <= $tgl_terakhir; $h++) {
-												if ($h < 10) {
-													$h = "0" . $h;
-												} ?>
-												<td>
-												<?php
-												echo $keterangan[$i][$h];
-												echo "<br>";
-												echo $jam_absen[$i][$h];
-											}
-												?>
-												</td>
-										</tr>
-									<?php } ?>
-								</tbody>
-							</table>
-						</center>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<script>
-		window.print();
-	</script>
-</body>
+<div class="container my-4">
+    <h2 class="text-center mb-4">Absensi Kelas <?= $kelas . ' ' . $jurusan; ?><br>Bulan <?= $bulan_nama; ?></h2>
 
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-sm text-center">
+            <thead class="thead-light">
+                <tr>
+                    <th class="align-middle" rowspan="2">No</th>
+                    <th class="align-middle" rowspan="2">Nama Siswa</th>
+                    <th colspan="<?= $tgl_terakhir ?>">Tanggal</th>
+                </tr>
+                <tr>
+                    <?php for ($h=1; $h<=$tgl_terakhir; $h++): ?>
+                        <th><?= $h ?></th>
+                    <?php endfor; ?>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($siswa_list as $index => $siswa): ?>
+                    <tr>
+                        <td class="align-middle"><?= $index+1 ?></td>
+                        <td class="align-middle name-col"><?= $siswa['nama_siswa'] ?></td>
+                        <?php
+                        for ($h=1; $h<=$tgl_terakhir; $h++) {
+                            $tgl = sprintf("%02d", $h);
+                            $sql_absen = "SELECT * FROM absensi WHERE nim='{$siswa['nim']}' AND tanggal='2025-$bulan-$tgl'";
+                            $res_absen = mysqli_query($db_koneksi, $sql_absen);
+                            $absen_data = mysqli_fetch_assoc($res_absen);
+
+                            if ($absen_data) {
+                                $status = $absen_data['status'] === 'H' ? 'Hadir' : 'Telat';
+                                $badge = $absen_data['status'] === 'H' ? 'badge-hadir' : 'badge-telat';
+                                echo "<td><span class='badge $badge'>$status</span><br>{$absen_data['jam']}</td>";
+                            } else {
+                                echo "<td>-</td>";
+                            }
+                        }
+                        ?>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    window.print();
+</script>
+</body>
 </html>

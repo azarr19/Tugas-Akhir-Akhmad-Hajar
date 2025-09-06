@@ -1,6 +1,12 @@
 <?php
-require "../../config/database.php";
 include "../../includes/header.php";
+
+require_once __DIR__ . '../../../config/autoload.php';
+
+if (!isset($_SESSION['user'])) {
+    header("Location: ../auth/login-form.php");
+    exit;
+}
 ?>
 
 <main id="main">
@@ -26,7 +32,7 @@ include "../../includes/header.php";
           <tbody>
             <?php
             $sql = "SELECT * FROM kelas ORDER BY kelas ASC";
-            $query = mysqli_query($db, $sql);
+            $query = mysqli_query($db_koneksi, $sql);
             $no = 1;
             while ($row = mysqli_fetch_assoc($query)) :
             ?>
@@ -35,13 +41,13 @@ include "../../includes/header.php";
                 <td><?= htmlspecialchars($row['kelas']); ?></td>
                 <td><?= htmlspecialchars($row['jurusan_kelas']); ?></td>
                 <td>
-                  <a href="siswa.php?id_kelas=<?= $row['id_kelas']; ?>" class="btn btn-success btn-sm">Lihat Siswa</a>
+                  <a href="../siswa/list.php?id_kelas=<?= $row['id_kelas']; ?>" class="btn btn-success btn-sm">Lihat Siswa</a>
                 </td>
                 <td>
                   <!-- Tombol Edit -->
                   <a href="#" class="btn btn-warning btn-sm" data-toggle="modal" data-target="#editKelas<?= $row['id_kelas']; ?>">Edit</a>
                   <!-- Tombol Hapus -->
-                  <a href="../actions/kelas_delete.php?id=<?= $row['id_kelas']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Yakin hapus kelas ini?')">Hapus</a>
+                  <a href="./delete.php?id=<?= $row['id_kelas']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Yakin hapus kelas ini?')">Hapus</a>
                 </td>
               </tr>
 
@@ -49,7 +55,7 @@ include "../../includes/header.php";
               <div class="modal fade" id="editKelas<?= $row['id_kelas']; ?>" tabindex="-1" role="dialog">
                 <div class="modal-dialog">
                   <div class="modal-content">
-                    <form action="../actions/kelas_edit.php" method="POST">
+                    <form action="./edit.php" method="POST">
                       <div class="modal-header">
                         <h5>Edit Data Kelas</h5>
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
@@ -89,7 +95,7 @@ include "../../includes/header.php";
 <div class="modal fade" id="tambahKelas" tabindex="-1" role="dialog">
   <div class="modal-dialog">
     <div class="modal-content">
-      <form action="../actions/kelas_add.php" method="POST">
+      <form action="./add.php" method="POST">
         <div class="modal-header">
           <h5>Tambah Data Kelas</h5>
           <button type="button" class="close" data-dismiss="modal">&times;</button>
