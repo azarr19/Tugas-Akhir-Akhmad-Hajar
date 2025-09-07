@@ -7,6 +7,8 @@ $db_user = $_ENV['DB_USER'] ?? 'root';
 $db_pass = $_ENV['DB_PASSWORD'] ?? '';
 $db_nama = $_ENV['DB_DATABASE'] ?? 'absensi_siswa';
 
+var_dump($_ENV['DB_USER']);
+
 $db_koneksi	= mysqli_connect($db_host, $db_user, $db_pass, $db_nama);
 
 if (!$db_koneksi) {
