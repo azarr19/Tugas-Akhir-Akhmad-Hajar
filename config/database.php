@@ -11,7 +11,7 @@ $db_host = 'mysql-server-main';
 $db_port = 3306;
 $db_user = 'qrcode_attendance_client_user';
 $db_pass = 'VWs!7xte96NYK$IqA%e#';
-$db_name = 'qrcode_attendance_client';
+$db_nama = 'qrcode_attendance_client';
 
 $db_koneksi	= mysqli_connect($db_host, $db_user, $db_pass, $db_nama);
 
