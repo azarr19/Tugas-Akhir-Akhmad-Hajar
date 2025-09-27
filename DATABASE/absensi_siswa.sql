@@ -33,6 +33,7 @@ CREATE TABLE `absensi` (
   `nim` varchar(50) NOT NULL,
   `tanggal` date NOT NULL,
   `jam` time NOT NULL,
+  `jam_pulang` time NOT NULL,
   `status` enum('Hadir','Telat','Izin','Sakit','Alpa') NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
