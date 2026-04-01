@@ -1,0 +1,24 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: qrcode-attendance-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    env_file:
+      - .env
+    volumes:
+      # Persist generated assets even if container is recreated.
+      - ./img_qrcode:/var/www/html/img_qrcode
+      - ./img_kartu:/var/www/html/img_kartu
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - db_net
+
+networks:
+  db_net:
+    external: true
+    name: ${DOCKER_DB_NETWORK}
