@@ -41,7 +41,7 @@ if (!isset($_SESSION['user'])) {
                 <td><?= htmlspecialchars($row['kelas']); ?></td>
                 <td><?= htmlspecialchars($row['jurusan_kelas']); ?></td>
                 <td>
-                  <a href="../siswa/list.php?id_kelas=<?= $row['id_kelas']; ?>" class="btn btn-success btn-sm">Lihat Siswa</a>
+                  <a href="../siswa/list.php?id_kelas=<?= $row['id_kelas']; ?>" class="btn btn-primary btn-sm">Lihat Siswa</a>
                 </td>
                 <td>
                   <!-- Tombol Edit -->

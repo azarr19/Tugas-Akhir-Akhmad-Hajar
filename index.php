@@ -40,7 +40,7 @@
   <!-- ======= Hero Section ======= -->
   <section id="hero">
     <div class="hero-container">
-      <a href="#" class="hero-logo" data-aos="zoom-in"><img src="./assets/logo/tut_wuri_handayani-removebg-preview.png" width="120"></a>
+      <a href="#" class="hero-logo" data-aos="zoom-in"><img src="./assets/img/logo-sma-jabal-rahmah.jpeg" width="120"></a>
       <h1 data-aos="zoom-in" style="color: #000;">Absensi Siswa/Siswi</h1>
       <h2 data-aos="zoom-in" style="color: #000;">Berbasis Qr-code</h2>
       <!-- <a data-aos="fade-up" href="modules/kelas/list.php" class="btn-get-started scrollto">Data Kelas</a> -->

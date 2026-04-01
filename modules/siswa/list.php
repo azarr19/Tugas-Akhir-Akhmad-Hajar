@@ -26,8 +26,9 @@ $kelas = mysqli_fetch_assoc(mysqli_query($db_koneksi, "SELECT * FROM kelas WHERE
             <th>No</th>
             <th>Nama</th>
             <th>NIM</th>
+            <th>Email</th>
             <th>Jenis Kelamin</th>
-            <th>QR-Code</th>
+            <th>Kartu</th>
             <th>Aksi</th>
           </tr>
         </thead>
@@ -41,31 +42,43 @@ $kelas = mysqli_fetch_assoc(mysqli_query($db_koneksi, "SELECT * FROM kelas WHERE
               <td><?= $no++; ?></td>
               <td><?= $row['nama_siswa']; ?></td>
               <td><?= $row['nim']; ?></td>
+              <td><?= $row['email'] ?? '-'; ?></td>
               <td><?= $row['jenis_kelamin']; ?></td>
               <td>
                 <a href="/buat_qrcode.php?id_kelas=<?= $row['id_kelas']; ?>&nim=<?= $row['nim']; ?>" class="btn btn-sm btn-secondary">Buat</a>
-                <a href="javascript:void(0)" class="btn btn-sm btn-info" data-toggle="modal" data-target="#lihatQR<?= $row['id_siswa']; ?>">Lihat</a>
+                <a href="javascript:void(0)" class="btn btn-sm btn-info" data-toggle="modal" data-target="#lihatKartu<?= $row['id_siswa']; ?>">Lihat</a>
               </td>
               <td>
+                <a
+                  href="kirim_kartu.php?id_siswa=<?= $row['id_siswa']; ?>"
+                  class="btn btn-sm btn-success"
+                >Kirim</a>
                 <a href="javascript:void(0)" class="btn btn-sm btn-warning" data-toggle="modal" data-target="#edit<?= $row['id_siswa']; ?>">Edit</a>
                 <a href="delete.php?id_siswa=<?= $row['id_siswa']; ?>&id_kelas=<?= $row['id_kelas']; ?>" class="btn btn-sm btn-danger">Hapus</a>
               </td>
             </tr>
 
-            <!-- Modal Lihat QR -->
-            <div class="modal fade" id="lihatQR<?= $row['id_siswa']; ?>" tabindex="-1">
+            <!-- Modal Lihat Kartu -->
+            <div class="modal fade" id="lihatKartu<?= $row['id_siswa']; ?>" tabindex="-1">
               <div class="modal-dialog">
                 <div class="modal-content">
                   <div class="modal-header">
-                    <h5 class="modal-title">QR Code Siswa</h5>
+                    <h5 class="modal-title">Kartu Pelajar</h5>
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                   </div>
                   <div class="modal-body text-center">
                     <?php
                     $nim_siswa = $row['nim'];
-                    $file = "../../img_qrcode/$nim_siswa.png";
+                    $cardFileFromDb = $row['card_file'] ?? '';
+                    $cardFile = $cardFileFromDb !== '' ? "../../" . ltrim($cardFileFromDb, '/') : "../../img_kartu/$nim_siswa.png";
+                    $qrFile = "../../img_qrcode/$nim_siswa.png";
+                    $imgSrc = file_exists($cardFile) ? $cardFile : (file_exists($qrFile) ? $qrFile : '');
                     ?>
-                    <img src="<?= file_exists($file) ? $file : '../../img_qrcode/0000.png'; ?>" width="150">
+                    <?php if ($imgSrc !== ''): ?>
+                      <img src="<?= $imgSrc; ?>" width="260">
+                    <?php else: ?>
+                      <div class="text-muted">Kartu belum dibuat. Klik `Buat` terlebih dahulu.</div>
+                    <?php endif; ?>
                   </div>
                 </div>
               </div>
@@ -97,6 +110,10 @@ $kelas = mysqli_fetch_assoc(mysqli_query($db_koneksi, "SELECT * FROM kelas WHERE
                           <option value="L" <?= $row['jenis_kelamin'] == "L" ? "selected" : ""; ?>>Laki-laki</option>
                           <option value="P" <?= $row['jenis_kelamin'] == "P" ? "selected" : ""; ?>>Perempuan</option>
                         </select>
+                      </div>
+                      <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" class="form-control" value="<?= $row['email'] ?? ''; ?>">
                       </div>
                     </div>
                     <div class="modal-footer">
@@ -139,6 +156,10 @@ $kelas = mysqli_fetch_assoc(mysqli_query($db_koneksi, "SELECT * FROM kelas WHERE
               <option value="L">Laki-laki</option>
               <option value="P">Perempuan</option>
             </select>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" class="form-control">
           </div>
         </div>
         <div class="modal-footer">
