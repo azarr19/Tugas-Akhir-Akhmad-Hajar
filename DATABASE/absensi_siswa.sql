@@ -41,8 +41,8 @@ CREATE TABLE `absensi` (
 -- Dumping data untuk tabel `absensi`
 --
 
-INSERT INTO `absensi` (`id_absensi`, `nim`, `tanggal`, `jam`, `status`) VALUES
-(1, 'Mhs-20210109', '2021-01-07', '15:56:09', 'Hadir');
+INSERT INTO `absensi` (`id_absensi`, `nim`, `tanggal`, `jam`, `jam_pulang`, `status`) VALUES
+(1, 'Mhs-20210109', '2021-01-07', '15:56:09', '15:56:09', 'Hadir');
 
 -- --------------------------------------------------------
 
@@ -91,7 +91,7 @@ CREATE TABLE `users` (
   `password` varchar(255) NOT NULL,
   `role` enum('administrator','guru','siswa') NOT NULL,
   `aktif` boolean NOT NULL DEFAULT false,
-  ADD PRIMARY KEY (`id_user`)
+  PRIMARY KEY (`id_user`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
