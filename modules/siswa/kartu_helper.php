@@ -150,7 +150,6 @@ function generate_kartu_pelajar_png(mysqli $db_koneksi, string $nim, ?int $id_ke
     imagepolygon(
       $im,
       [$cx, 95, $cx + 20, 115, $cx, 135, $cx - 20, 115],
-      4,
       $greenMid
     );
   }
